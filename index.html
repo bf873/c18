@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAP Studio — Creative Intelligence Hub</title>
+    <!-- Cormorant Garamond for high-fashion typography, Inter for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f7f5f2;
+            --bg-dark: #0b0b0b;
+            --text: #0b0b0b;
+            --text-inv: #f7f5f2;
+            --text-sub: #4a4640;
+            --line: rgba(11,11,11,0.08);
+            --serif: 'Cormorant Garamond', Georgia, serif;
+            --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --spacing: clamp(1.8rem, 5vw, 3.5rem);
+            --header-h: 64px;
+            --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: var(--bg);
+            scroll-behavior: auto;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.15;
+            transition: background 0.4s;
+        }
+
+        /* ── FIXED BRAND ── */
+        .brand-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 1.6rem var(--spacing);
+            display: flex;
+            align-items: center;
+            pointer-events: none;
+            transition: background 0.35s, backdrop-filter 0.35s;
+        }
+        .brand-header.scrolled {
+            background: rgba(247, 245, 242, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .brand-name {
+            font-family: var(--sans);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.38em;
+            text-transform: uppercase;
+            color: var(--text);
+            pointer-events: auto;
+            position: relative;
+            line-height: 1;
+            transition: color 0.3s;
+        }
+        .brand-name::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 1px;
+            background: var(--text);
+            transition: width 0.5s var(--ease-out);
+        }
+        .brand-header.scrolled .brand-name::after {
+            width: 100%;
+        }
+
+        /* ── OPENING MANIFESTO ── */
+        .opening {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing);
+            padding-top: calc(var(--header-h) + 2rem);
+            padding-bottom: calc(var(--spacing) * 2);
+            position: relative;
+            background: var(--bg);
+            z-index: 10;
+        }
+        .manifesto-inner {
+            width: 100%;
+            max-width: 1000px;
+            text-align: center;
+        }
+        .line-wrap {
+            overflow: hidden;
+            display: block;
+            margin-bottom: 0.06em;
+        }
+        .line {
+            display: block;
+            font-family: var(--serif);
+            font-size: clamp(2.8rem, 9vw, 7.5rem);
+            font-weight: 300;
+            letter-spacing: -0.03em;
+            line-height: 0.95;
+            color: var(--text);
+            transform: translateY(110%);
+            transition: transform 1s var(--ease-out);
+            will-change: transform;
+        }
+        .line.reveal {
+            transform: translateY(0);
+        }
+        .line:nth-child(1) { transition-delay: 0.12s; }
+        .line:nth-child(2) { transition-delay: 0.28s; }
+        .line:nth-child(3) { transition-delay: 0.44s; }
+        .line:nth-child(4) { transition-delay: 0.6s; }
+        .italic {
+            font-style: italic;
+        }
+        .bold {
+            font-weight: 500;
+        }
+        .light {
+            font-weight: 250;
+        }
+
+        /* ── SERVICES CONSTELLATION ── */
+        .services-section {
+            padding: var(--spacing);
+            padding-top: 0;
+            padding-bottom: calc(var(--spacing) * 2.8);
+            background: var(--bg-dark);
+            color: var(--text-inv);
+            position: relative;
+            z-index: 8;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            transition: background 0.5s;
+        }
+        .services-grid {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            justify-content: center;
+            align-items: baseline;
+        }
+        .service-word {
+            font-family: var(--serif);
+            font-size: clamp(1.2rem, 2.5vw, 2.2rem);
+            font-weight: 320;
+            letter-spacing: -0.01em;
+            color: rgba(247,245,242,0.7);
+            cursor: pointer;
+            transition: color 0.25s, transform 0.35s var(--ease-out), font-weight 0.25s;
+            position: relative;
+            padding: 0.25rem 0.5rem;
+            user-select: none;
+            white-space: nowrap;
+        }
+        .service-word:hover,
+        .service-word.active {
+            color: var(--text-inv);
+            font-weight: 450;
+            transform: scale(1.08);
+        }
+        .service-word::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background: var(--text-inv);
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+        .service-word:hover::after,
+        .service-word.active::after {
+            width: 100%;
+            left: 0;
+        }
+        .desc-panel {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(11,11,11,0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            color: var(--text-inv);
+            padding: 1.8rem var(--spacing);
+            text-align: center;
+            z-index: 50;
+            transform: translateY(100%);
+            transition: transform 0.5s var(--ease-out);
+            pointer-events: none;
+            font-family: var(--sans);
+        }
+        .desc-panel.visible {
+            transform: translateY(0);
+        }
+        .desc-text {
+            font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+            font-weight: 350;
+            letter-spacing: 0.01em;
+            line-height: 1.5;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ── ABOUT (SCULPTED TYPOGRAPHY) ── */
+        .about-section {
+            padding: var(--spacing);
+            padding-top: calc(var(--spacing) * 2.5);
+            padding-bottom: calc(var(--spacing) * 2.8);
+            background: var(--bg);
+            position: relative;
+            z-index: 8;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(2.5rem, 5vw, 5rem);
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .about-block {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+        }
+        .about-block.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .about-num {
+            font-family: var(--serif);
+            font-size: clamp(4rem, 8vw, 6rem);
+            font-weight: 300;
+            letter-spacing: -0.04em;
+            color: rgba(11,11,11,0.06);
+            line-height: 0.8;
+            margin-bottom: 1rem;
+            display: block;
+            transition: color 0.5s;
+        }
+        .about-block:hover .about-num {
+            color: rgba(11,11,11,0.12);
+        }
+        .about-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--text-sub);
+            margin-bottom: 1rem;
+            display: block;
+            font-weight: 500;
+        }
+        .about-text {
+            font-size: clamp(0.9rem, 1.05vw, 1rem);
+            font-weight: 350;
+            line-height: 1.7;
+            color: var(--text);
+            font-family: var(--sans);
+            opacity: 0.85;
+        }
+
+        /* ── CTA ── */
+        .cta-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: var(--spacing);
+            background: var(--bg);
+            position: relative;
+            z-index: 10;
+        }
+        .cta-inner {
+            max-width: 640px;
+        }
+        .cta-headline {
+            font-family: var(--serif);
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 320;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            margin-bottom: 2rem;
+            color: var(--text);
+        }
+        .cta-note {
+            display: block;
+            margin-bottom: 2.5rem;
+            font-size: 0.7rem;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            color: var(--text-sub);
+            opacity: 0.75;
+            font-weight: 500;
+        }
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7em;
+            font-size: clamp(0.9rem, 1.2vw, 1rem);
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--text-inv);
+            background: var(--bg-dark);
+            padding: 1.2em 3.2em;
+            transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: floatShadow 3s infinite ease-in-out;
+        }
+        @keyframes floatShadow {
+            0% { box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+            50% { box-shadow: 0 15px 40px rgba(0,0,0,0.2); }
+            100% { box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        }
+        .cta-btn:hover {
+            background: #1f1f1f;
+            transform: translateY(-4px);
+            box-shadow: 0 24px 48px rgba(0,0,0,0.25);
+            animation: none;
+        }
+        .cta-arrow {
+            font-size: 1.3em;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+        .cta-btn:hover .cta-arrow {
+            transform: translateX(8px);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2.5rem;
+            }
+            .about-block:last-child {
+                grid-column: span 2;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+        @media (max-width: 600px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-block:last-child {
+                grid-column: auto;
+                max-width: none;
+            }
+            .line {
+                font-size: clamp(2rem, 8vw, 5rem);
+            }
+            .service-word {
+                font-size: 1.1rem;
+            }
+            .desc-panel {
+                padding: 1.4rem 1.2rem;
+            }
+            .brand-header {
+                padding: 1.2rem var(--spacing);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Brand -->
+    <header class="brand-header" id="brandHeader">
+        <span class="brand-name">CAP STUDIO</span>
+    </header>
+
+    <!-- Opening Manifesto -->
+    <section class="opening" id="openingSection">
+        <div class="manifesto-inner">
+            <span class="line-wrap"><span class="line" id="l1">Find your world.</span></span>
+            <span class="line-wrap"><span class="line" id="l2">Speak to your world.</span></span>
+            <span class="line-wrap"><span class="line" id="l3">Make products to <em class="italic bold">fill</em> that world.</span></span>
+            <span class="line-wrap"><span class="line" id="l4">Allow people to buy into the world you've <em class="italic bold">built</em>.</span></span>
+        </div>
+    </section>
+
+    <!-- Services Constellation -->
+    <section class="services-section" id="servicesSection">
+        <div class="services-grid" id="servicesGrid">
+            <span class="service-word" data-desc="Bespoke creative workshop combining traditional craftsmanship with cutting-edge innovation.">Atelier</span>
+            <span class="service-word" data-desc="Strategic evolution of brand identity and positioning to achieve market dominance.">Brand Maturation</span>
+            <span class="service-word" data-desc="Full-spectrum product and concept development from ideation to market launch.">Development</span>
+            <span class="service-word" data-desc="Optimized production workflows that maximize efficiency and creative output.">Streamlined Production</span>
+            <span class="service-word" data-desc="Comprehensive project and talent management ensuring seamless execution.">Management</span>
+            <span class="service-word" data-desc="Data-driven strategic planning with predictive market intelligence.">Advanced Strategy</span>
+            <span class="service-word" data-desc="End-to-end collection creation from conceptual design to final production.">Collection Designs & Build</span>
+            <span class="service-word" data-desc="Integrated sales and marketing roadmaps designed for maximum market penetration.">Sales & Marketing Agenda</span>
+            <span class="service-word" data-desc="Holistic 360-degree brand connectivity across all touchpoints and channels.">Bridge360</span>
+        </div>
+        <div class="desc-panel" id="descPanel">
+            <p class="desc-text" id="descText"></p>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about-section" id="aboutSection">
+        <div class="about-grid">
+            <div class="about-block" data-reveal>
+                <span class="about-num">01</span>
+                <span class="about-label">Foundation</span>
+                <p class="about-text">CAP Studio is a multidisciplinary international agency headquartered in Miami, developing and implementing cross-cultural strategies with partners worldwide.</p>
+            </div>
+            <div class="about-block" data-reveal>
+                <span class="about-num">02</span>
+                <span class="about-label">Methodology</span>
+                <p class="about-text">Operating as a 360° creative intelligence hub, we employ a free-form methodology that delivers dedicated, tailor-made support, strategic direction, and comprehensive assistance.</p>
+            </div>
+            <div class="about-block" data-reveal>
+                <span class="about-num">03</span>
+                <span class="about-label">Network</span>
+                <p class="about-text">Our global network forms the foundation for deep counter-culture understanding, providing clients with an influential platform for personal brand architecture, aesthetic evolution, and the elevation of visionary projects.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="ctaSection">
+        <div class="cta-inner">
+            <h2 class="cta-headline">Ready to disappear<br>from the noise?</h2>
+            <span class="cta-note">SERIOUS INQUIRIES ONLY. CONFIDENTIALITY GUARANTEED.</span>
+            <a href="mailto:studio@capstudio.com" class="cta-btn">
+                INQUIRE
+                <span class="cta-arrow">→</span>
+            </a>
+        </div>
+    </section>
+
+    <script>
+        (function() {
+            // ── DOM refs ──
+            const brandHeader = document.getElementById('brandHeader');
+            const l1=document.getElementById('l1'), l2=document.getElementById('l2'),
+                  l3=document.getElementById('l3'), l4=document.getElementById('l4');
+            const servicesGrid = document.getElementById('servicesGrid');
+            const descPanel = document.getElementById('descPanel');
+            const descText = document.getElementById('descText');
+            const serviceWords = document.querySelectorAll('.service-word');
+            const aboutBlocks = document.querySelectorAll('[data-reveal]');
+
+            // ── OPENING TEXT REVEAL ──
+            setTimeout(() => { if(l1) l1.classList.add('reveal'); }, 80);
+            setTimeout(() => { if(l2) l2.classList.add('reveal'); }, 220);
+            setTimeout(() => { if(l3) l3.classList.add('reveal'); }, 360);
+            setTimeout(() => { if(l4) l4.classList.add('reveal'); }, 500);
+
+            // ── HEADER SCROLL STATE ──
+            let headerTicking = false;
+            const updateHeader = () => {
+                const y = window.scrollY;
+                if (y > 40) {
+                    brandHeader.classList.add('scrolled');
+                } else {
+                    brandHeader.classList.remove('scrolled');
+                }
+                headerTicking = false;
+            };
+            window.addEventListener('scroll', () => {
+                if (!headerTicking) {
+                    requestAnimationFrame(updateHeader);
+                    headerTicking = true;
+                }
+            }, { passive: true });
+            updateHeader();
+
+            // ── SERVICES INTERACTION ──
+            let activeWord = null;
+            let hideTimeout = null;
+
+            const showDesc = (word) => {
+                if (activeWord) activeWord.classList.remove('active');
+                const desc = word.getAttribute('data-desc');
+                if (desc) {
+                    descText.textContent = desc;
+                    descPanel.classList.add('visible');
+                }
+                word.classList.add('active');
+                activeWord = word;
+                if (hideTimeout) clearTimeout(hideTimeout);
+            };
+
+            const hideDesc = (delay = 400) => {
+                if (hideTimeout) clearTimeout(hideTimeout);
+                hideTimeout = setTimeout(() => {
+                    if (activeWord) activeWord.classList.remove('active');
+                    descPanel.classList.remove('visible');
+                    activeWord = null;
+                }, delay);
+            };
+
+            serviceWords.forEach(word => {
+                word.addEventListener('mouseenter', () => showDesc(word));
+                word.addEventListener('mouseleave', () => hideDesc(500));
+                word.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (activeWord === word && descPanel.classList.contains('visible')) {
+                        hideDesc(0);
+                    } else {
+                        showDesc(word);
+                    }
+                });
+            });
+
+            // If mouse leaves the grid, hide after delay
+            servicesGrid.addEventListener('mouseleave', () => hideDesc(600));
+
+            // ── ABOUT REVEAL ──
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2, rootMargin: '0px 0px -30px 0px' });
+            aboutBlocks.forEach(block => observer.observe(block));
+
+            // ── RESIZE ──
+            window.addEventListener('resize', () => {
+                if (!headerTicking) {
+                    requestAnimationFrame(updateHeader);
+                    headerTicking = true;
+                }
+                // Recalculate any layout if needed
+            });
+
+            console.log('%c CAP STUDIO %c Creative Intelligence Hub ',
+                'font-family:Inter,sans-serif; font-weight:600; letter-spacing:0.2em; font-size:1em; color:#0b0b0b;',
+                'color:#4a4640;');
+        })();
+    </script>
+</body>
+</html>
